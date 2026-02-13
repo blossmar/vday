@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+<!-- Lep romantičan font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #e6d6ff, #f3e8ff);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Bela srca u pozadini */
+.pozadina-srce {
+    position: absolute;
+    color: rgba(255,255,255,0.8);
+    font-size: 14px;
+    animation: srcePluta linear infinite;
+}
+
+@keyframes srcePluta {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* PISAMCE */
+.kartica {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    width: 420px;
+    padding: 50px 40px;
+
+    background: linear-gradient(180deg, #ffffff, #faf7ff);
+    border-radius: 8px;
+
+    box-shadow:
+        0 25px 50px rgba(123,92,255,0.2);
+
+    text-align: center;
+    z-index: 2;
+
+    border: 1px solid rgba(123,92,255,0.15);
+}
+
+/* Linije papira */
+.kartica::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(#d6c8ff, #bfaeff);
+    border-radius: 8px 0 0 8px;
+}
+
+/* Naslov */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: #5b4cc4;
+    margin-bottom: 30px;
+}
+
+/* Dugmad */
+button {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 18px;
+    padding: 14px 30px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.yes {
+    background: linear-gradient(135deg, #7b5cff, #a18bff);
+    color: white;
+}
+
+.no {
+    background: linear-gradient(135deg, #ff6b9d, #ff9fbd);
+    color: white;
+}
+
+/* Balončići */
+.balon {
+    position: absolute;
+    border-radius: 50%;
+    overflow: hidden;
+    animation: balonPluta linear infinite;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.balon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes balonPluta {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+#poruka {
+    margin-top: 25px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #5b4cc4;
+}
+</style>
+</head>
+
+<body>
+
+<div id="srcaPozadina"></div>
+<div id="balonContainer"></div>
+
+<div class="kartica">
+    <h1>Will you be my Valentine?</h1>
+
+    <button class="yes" onclick="klikYes()">YES</button>
+    <button class="no" onclick="klikNo()">NO</button>
+
+    <div id="poruka"></div>
+</div>
+
+<script>
+
+/* YES */
+function klikYes() {
+    document.getElementById("poruka").innerText = "Jejejeejejeje";
+}
+
+/* NO */
+function klikNo() {
+    document.getElementById("poruka").innerText = "aj probaj opet klošaru";
+}
+
+/* Bela srca */
+const srcaPozadina = document.getElementById("srcaPozadina");
+
+for (let i = 0; i < 40; i++) {
+    let srce = document.createElement("div");
+    srce.className = "pozadina-srce";
+    srce.innerHTML = "🤍";
+
+    srce.style.left = Math.random() * 100 + "vw";
+    srce.style.animationDuration = (6 + Math.random() * 10) + "s";
+    srcaPozadina.appendChild(srce);
+}
+
+/* Balončići sa slikom */
+const balonContainer = document.getElementById("balonContainer");
+
+for (let i = 0; i < 20; i++) {
+
+    let balon = document.createElement("div");
+    balon.className = "balon";
+
+    let slika = document.createElement("img");
+    slika.src = "nasa_slika.jpg";
+
+    balon.appendChild(slika);
+
+    balon.style.left = Math.random() * 100 + "vw";
+    balon.style.animationDuration = (8 + Math.random() * 8) + "s";
+
+    let velicina = 40 + Math.random() * 40;
+    balon.style.width = velicina + "px";
+    balon.style.height = velicina + "px";
+
+    balonContainer.appendChild(balon);
+}
+
+</script>
+
+</body>
+</html>
